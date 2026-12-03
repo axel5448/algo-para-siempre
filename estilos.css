@@ -1,0 +1,849 @@
+
+/* =====================================
+   CONFIGURACIÓN GENERAL
+===================================== */
+
+:root {
+    --bg: #171317;
+    --text: #f8f0ed;
+    --muted: #c0adb7;
+    --rose: #d89aa9;
+    --rose-light: #f0c6ce;
+
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1, h2, h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    line-height: 1.13;
+}
+
+h1 em, h2 em, h3 em {
+    color: var(--rose-light);
+}
+
+.section-kicker,
+.eyebrow {
+    color: var(--rose);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+}
+
+
+/* =====================================
+   BARRA DE NAVEGACIÓN
+===================================== */
+
+.topbar {
+    height: 82px;
+    padding: 0 7.5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid rgba(255,255,255,.07);
+
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 5;
+}
+
+.brand {
+    font-family: var(--serif);
+    font-size: 22px;
+}
+
+.brand span {
+    color: var(--rose);
+    margin-right: 7px;
+}
+
+.top-link {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    transition: color .25s ease;
+}
+
+.top-link:hover {
+    color: var(--rose-light);
+}
+
+
+/* =====================================
+   PORTADA / BIENVENIDA
+===================================== */
+
+.hero {
+    min-height: 790px;
+    height: 100svh;
+    max-height: 980px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 130px 24px 100px;
+
+    position: relative;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 43%,
+            rgba(130,69,91,.23),
+            transparent 53%
+        );
+}
+
+.hero-content {
+    max-width: 850px;
+    animation: rise .9s ease both;
+}
+
+.eyebrow {
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7.2vw, 88px);
+    letter-spacing: -2.7px;
+}
+
+.hero-copy {
+    color: var(--muted);
+    max-width: 620px;
+    margin: 28px auto 34px;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+
+/* BOTÓN PRINCIPAL */
+
+.primary-button {
+    display: inline-flex;
+    gap: 22px;
+    align-items: center;
+
+    padding: 15px 22px;
+
+    border: 1px solid rgba(240,198,206,.55);
+    color: var(--rose-light);
+
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+
+    transition:
+        transform .25s ease,
+        background .25s ease,
+        color .25s ease,
+        letter-spacing .25s ease;
+}
+
+.primary-button:hover {
+    background: var(--rose-light);
+    color: var(--bg);
+
+    transform: translateY(-4px);
+    letter-spacing: 1.8px;
+}
+
+.primary-button span {
+    font-size: 17px;
+}
+
+
+/* FRASE DE LA PORTADA */
+
+.hero-note {
+    position: absolute;
+    right: 8%;
+    bottom: 17%;
+
+    color: var(--muted);
+
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13px;
+}
+
+.hero-note span {
+    color: var(--rose);
+    margin-right: 8px;
+    font-size: 22px;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 28px;
+    left: 7.5%;
+    right: 7.5%;
+
+    display: flex;
+    justify-content: space-between;
+
+    color: #8c7b84;
+
+    font-size: 9px;
+    letter-spacing: 1.7px;
+}
+
+
+/* =====================================
+   INTRODUCCIÓN
+===================================== */
+
+.intro {
+    text-align: center;
+
+    padding: 125px 20px 90px;
+
+    max-width: 800px;
+    margin: auto;
+}
+
+.intro h2 {
+    font-size: clamp(35px, 4.6vw, 55px);
+    margin: 18px 0 22px;
+}
+
+.intro > p:last-child {
+    color: var(--muted);
+    max-width: 600px;
+    margin: auto;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   GALERÍA DE RECUERDOS
+===================================== */
+
+.memories {
+    width: min(1120px, 86%);
+    margin: auto;
+    padding-bottom: 40px;
+}
+
+.memory-card {
+    display: grid;
+    grid-template-columns: 1.04fr .96fr;
+
+    align-items: center;
+
+    gap: clamp(38px, 7vw, 95px);
+
+    margin: 0 0 120px;
+}
+
+
+/* ALTERNAR FOTOS Y TEXTOS */
+
+.memory-card.reverse .memory-image {
+    order: 2;
+}
+
+.memory-card.reverse .memory-text {
+    order: 1;
+}
+
+
+/* =====================================
+   FOTOGRAFÍAS
+===================================== */
+
+.memory-image {
+    height: 480px;
+
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            #503541,
+            #2a2028 65%,
+            #392631
+        );
+
+    box-shadow: 0 25px 70px rgba(0,0,0,.24);
+}
+
+.memory-image::before {
+    content: '♡';
+
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: rgba(240,198,206,.4);
+    font-family: var(--serif);
+    font-size: 90px;
+
+    pointer-events: none;
+}
+
+.memory-image img {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    display: block;
+
+    transition: transform .7s ease;
+}
+
+.memory-image:hover img {
+    transform: scale(1.045);
+}
+
+.image-label {
+    position: absolute;
+    bottom: 22px;
+    left: 25px;
+
+    z-index: 2;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    color: white;
+    text-shadow: 0 1px 5px rgba(0,0,0,.7);
+}
+
+
+/* =====================================
+   TEXTOS DE LOS RECUERDOS
+===================================== */
+
+.memory-text {
+    padding: 10px 0;
+}
+
+.memory-text .section-kicker {
+    font-size: 9px;
+    line-height: 1.8;
+}
+
+.memory-text h3 {
+    font-size: clamp(37px, 4.4vw, 55px);
+
+    margin: 18px 0 22px;
+
+    letter-spacing: -1px;
+}
+
+.memory-text > p:not(.section-kicker) {
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 2;
+}
+
+.memory-signature {
+    display: inline-block;
+
+    margin-top: 20px;
+
+    color: var(--rose-light);
+
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16px;
+}
+
+.memory-signature b {
+    color: var(--rose);
+    margin-left: 7px;
+}
+
+
+/* =====================================
+   DESPEDIDA
+===================================== */
+
+.closing {
+    padding: 115px 24px 125px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            180deg,
+            transparent,
+            rgba(128,67,91,.15),
+            transparent
+        );
+}
+
+.closing-heart {
+    color: var(--rose);
+    font-size: 26px;
+    margin-bottom: 18px;
+
+    animation: heartbeat 1.6s infinite;
+}
+
+.closing h2 {
+    font-size: clamp(38px, 5.5vw, 65px);
+    margin: 22px 0;
+}
+
+.closing > p:not(.section-kicker) {
+    color: var(--muted);
+
+    max-width: 520px;
+    margin: auto;
+
+    font-size: 14px;
+}
+
+.closing-signature {
+    display: block;
+    margin-top: 28px;
+
+    color: var(--rose-light);
+
+    font-family: var(--serif);
+    font-size: 19px;
+    font-style: italic;
+}
+
+
+/* =====================================
+   PREGUNTA FINAL
+===================================== */
+
+.final-question {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 570px;
+    padding: 100px 20px;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(150,65,95,.22),
+            transparent 70%
+        );
+}
+
+.final-heart {
+    display: block;
+
+    color: var(--rose);
+    font-size: 35px;
+
+    margin-bottom: 20px;
+
+    animation: heartbeat 1.5s infinite;
+}
+
+.final-question h2 {
+    font-size: clamp(42px, 6vw, 70px);
+    margin: 22px 0;
+}
+
+.question-description {
+    max-width: 540px;
+    margin: auto;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 2;
+}
+
+
+/* ZONA DE LOS BOTONES */
+
+.answer-area {
+    position: relative;
+
+    width: min(420px, 100%);
+    height: 150px;
+
+    margin: 35px auto 0;
+}
+
+
+/* ESTILO GENERAL DE LOS BOTONES */
+
+.answer-button {
+    position: absolute;
+    top: 35px;
+
+    min-width: 125px;
+    padding: 15px 25px;
+
+    border-radius: 50px;
+    border: none;
+
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    user-select: none;
+
+    transition:
+        transform .25s ease,
+        background .25s ease,
+        box-shadow .25s ease,
+        left .18s ease,
+        top .18s ease;
+}
+
+
+/* BOTÓN SÍ */
+
+.yes-button {
+    left: 35px;
+
+    background: var(--rose);
+    color: #24151d;
+
+    box-shadow: 0 8px 25px rgba(216,154,169,.25);
+}
+
+.yes-button:hover {
+    transform: scale(1.12);
+
+    background: var(--rose-light);
+
+    box-shadow: 0 10px 35px rgba(216,154,169,.4);
+}
+
+.yes-button.celebrate {
+    animation: celebrate .6s ease;
+}
+
+
+/* BOTÓN NO */
+
+.no-button {
+    right: 35px;
+
+    background: #393039;
+    color: white;
+
+    border: 1px solid rgba(255,255,255,.15);
+}
+
+.no-button:hover {
+    transform: scale(1.05);
+}
+
+
+/* MENSAJE DESPUÉS DEL SÍ */
+
+.answer-message {
+    min-height: 45px;
+    margin: 12px auto 0;
+
+    color: var(--rose-light);
+
+    font-family: var(--serif);
+    font-style: italic;
+
+    font-size: clamp(18px, 3vw, 24px);
+}
+
+
+/* =====================================
+   PIE DE PÁGINA
+===================================== */
+
+footer {
+    min-height: 75px;
+
+    border-top: 1px solid rgba(240,198,206,.18);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 22px;
+
+    color: #8c7b84;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+footer span:nth-child(2) {
+    color: var(--rose);
+    font-size: 13px;
+}
+
+
+/* =====================================
+   BOTÓN VOLVER ARRIBA
+===================================== */
+
+.back-to-top {
+    position: fixed;
+
+    right: 24px;
+    bottom: 24px;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid rgba(240,198,206,.18);
+    border-radius: 50%;
+
+    background: #2a2028;
+    color: var(--rose-light);
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transform: translateY(10px);
+
+    transition:
+        opacity .25s ease,
+        transform .25s ease,
+        background .25s ease;
+
+    z-index: 10;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: var(--rose);
+    color: var(--bg);
+    transform: translateY(-4px);
+}
+
+
+/* =====================================
+   ANIMACIONES
+===================================== */
+
+@keyframes rise {
+
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes heartbeat {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+}
+
+@keyframes celebrate {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2) rotate(-5deg);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+
+/* =====================================
+   DISEÑO PARA CELULARES
+===================================== */
+
+@media (max-width: 760px) {
+
+    .topbar {
+        height: 70px;
+        padding: 0 6%;
+    }
+
+    .top-link {
+        font-size: 9px;
+        letter-spacing: .8px;
+    }
+
+    .hero {
+        min-height: 720px;
+        height: auto;
+
+        padding-top: 150px;
+        padding-bottom: 150px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .hero-copy {
+        font-size: 13px;
+    }
+
+    .hero-note {
+        right: 7%;
+        bottom: 75px;
+    }
+
+    .hero-bottom {
+        bottom: 25px;
+
+        justify-content: center;
+
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .hero-bottom span {
+        display: none;
+    }
+
+    .intro {
+        padding: 90px 20px 65px;
+    }
+
+    .memories {
+        width: 88%;
+    }
+
+    .memory-card {
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+        margin-bottom: 82px;
+    }
+
+    .memory-card.reverse .memory-image,
+    .memory-card.reverse .memory-text {
+        order: initial;
+    }
+
+    .memory-image {
+        height: min(112vw, 430px);
+    }
+
+    .memory-text {
+        padding: 0 3px;
+    }
+
+    .memory-text h3 {
+        font-size: 43px;
+    }
+
+    .closing {
+        padding: 85px 24px 95px;
+    }
+
+    .final-question {
+        padding: 85px 18px;
+    }
+
+    .answer-area {
+        width: 100%;
+        height: 165px;
+    }
+
+    .answer-button {
+        min-width: 110px;
+        padding: 13px 18px;
+    }
+
+    .yes-button {
+        left: 15px;
+    }
+
+    .no-button {
+        right: 15px;
+    }
+
+    footer {
+        gap: 12px;
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+}
+
+
+/* RESPETAR PREFERENCIAS DE MOVIMIENTO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+
+    }
+
+}
